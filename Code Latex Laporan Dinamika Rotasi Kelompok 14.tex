@@ -1,0 +1,498 @@
+\documentclass[10pt,a4paper]{article}
+
+% =========================================================================
+% KONFIGURASI FONT (TIMES NEW ROMAN) & ENCODING
+% Siap kompilasi langsung di Overleaf (compiler standar: pdfLaTeX)
+% =========================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Font Times New Roman untuk teks dan matematika
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}  % Font monospace Type 1 yang rapi untuk kode/nama berkas
+\usepackage{microtype}
+
+% =========================================================================
+% TATA LETAK HALAMAN (MENGIKUTI TEMPLATE MDPI LaporanTorricelliMDPI)
+% Margin kiri lebar (4.6 cm) untuk blok metadata halaman pertama
+% =========================================================================
+\usepackage[
+    a4paper,
+    left=4.6cm,
+    right=1.8cm,
+    top=2.1cm,
+    bottom=2.1cm,
+    headheight=14pt,
+    headsep=12pt,
+    footskip=22pt
+]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{eso-pic}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    pdftitle={Pembuktian Penguatan Kecepatan Sudut dan Peran Inersia Terpantul pada Transmisi Roda Gigi Rasio 2:1},
+    pdfauthor={Raska Fajar Fatiha, Farhan Widagdo}
+}
+
+% Pengaturan spasi dan paragraf
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+\emergencystretch=1.5em
+
+% Penamaan Bahasa Indonesia (Gambar, Tabel, Referensi)
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\refname}{Referensi}
+
+\captionsetup{
+    font={small},
+    labelfont={bf},
+    labelsep=colon,
+    justification=justified,
+    singlelinecheck=false,
+    skip=6pt
+}
+
+% Gaya judul bab dan subbab sesuai template MDPI
+\titleformat{\section}{\normalfont\fontsize{11}{13}\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+
+\titleformat{\subsection}{\normalfont\fontsize{10}{12}\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+% Pengaturan daftar
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+% =========================================================================
+% HEADER & FOOTER HALAMAN (SESUAI TEMPLATE MDPI)
+% =========================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\textit{Version December 14, 2026 submitted to Applied Physics Report}}
+\fancyhead[R]{\fontsize{8}{10}\selectfont\thepage\ of \pageref{LastPage}}
+\fancyfoot[R]{\fontsize{8}{10}\selectfont\url{https://www.its.ac.id}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Gaya khusus halaman pertama (tanpa header atas, dengan garis tipis di atas footer)
+\fancypagestyle{firstpage}{%
+    \fancyhf{}%
+    \fancyfoot[L]{\fontsize{8}{10}\selectfont\textit{Version December 14, 2026 submitted to Applied Physics Report}}%
+    \fancyfoot[R]{\fontsize{8}{10}\selectfont\url{https://www.its.ac.id}}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0.4pt}%
+}
+
+% Blok metadata margin kiri halaman pertama (Received, Revised, Accepted, Published, Copyright)
+\newcommand{\MDPILeftMetadata}{%
+    \AddToShipoutPictureBG*{%
+        \AtPageLowerLeft{%
+            \put(30pt, 62pt){%
+                \parbox[b]{3.15cm}{%
+                    \raggedright
+                    \fontsize{7.5}{9.2}\selectfont
+                    \textbf{Received:} 7 December 2026\\
+                    \textbf{Revised:} 13 December 2026\\
+                    \textbf{Accepted:} 14 December 2026\\
+                    \textbf{Published:} 14 December 2026\\[6pt]
+                    \textbf{Copyright:} \copyright~2026 by the authors. Submitted to \textit{Applied Physics Report} for academic evaluation under the terms and conditions of the Creative Commons Attribution (CC BY) license.
+                }%
+            }%
+        }%
+    }%
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+\MDPILeftMetadata
+
+% =========================================================================
+% BLOK JUDUL, PENULIS, AFILIASI, ABSTRACT, DAN KEYWORDS
+% =========================================================================
+{\fontsize{9.5}{11}\selectfont\textit{Article}}\\[4pt]
+{\fontsize{16.5}{20}\selectfont\bfseries
+Pembuktian Penguatan Kecepatan Sudut dan Peran Inersia Terpantul pada Transmisi Roda Gigi Rasio 2:1: Studi Kasus Dinamika Rotasi dengan Simulasi Python, Encoder Optik, dan Gnuplot\par}
+\vspace{8pt}
+
+{\fontsize{10}{12}\selectfont\textbf{Raska Fajar Fatiha $^{1}$ dan Farhan Widagdo $^{1}$}}\\[5pt]
+{\fontsize{8.5}{10.5}\selectfont
+$^{1}$ Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS), Surabaya 60111, Indonesia\\
+Korespondensi: farhanwidagdo14@gmail.com}
+
+\vspace{6pt}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{2pt}
+
+{\fontsize{9.2}{11.4}\selectfont
+\textbf{Abstract:} Transmisi roda gigi penggerak-besar ke penggerak-kecil (\textit{step-up}) sering dianalisis hanya secara kinematis ($\omega_2 = n\omega_1$) dengan mengabaikan momen inersia roda gigi kedua serta gesekan bantalan. Laporan ini membuktikan secara kinematis dan dinamis bahwa pada transmisi rasio 2:1 ($R_1 = 60~\text{mm}$, $Z_1 = 40$ menggerakkan $R_2 = 30~\text{mm}$, $Z_2 = 20$), roda gigi kedua berputar tepat dua kali lebih cepat daripada roda gigi penggerak ($\omega_2/\omega_1 = 2{,}000$), sekaligus menguji pengaruh momen inersia terpantul $n^2 I_2$ dan torsi gesek ekuivalen $\tau_{f,\mathrm{eq}}$ menggunakan hukum gerak rotasi $\sum \tau = I\alpha$. Tiga tingkat model dibandingkan terhadap data \textit{encoder} optik virtual 600~PPR (mode kuadratur) yang juga diverifikasi melalui simulasi Arduino Uno (Wokwi): Model~1 (ideal: $I_2 = 0$, $\tau_f = 0$), Model~2 (memuat $I_{\mathrm{eq}}$), dan Model~3 (memuat $I_{\mathrm{eq}}$ dan $\tau_{f,\mathrm{eq}}$). Hasil simulasi menunjukkan Model~1 menyimpang rata-rata $72{,}10\%$ (kalibrasi) dan $64{,}03\%$ (uji), Model~2 menyimpang $28{,}33\%$ dan $22{,}31\%$, sedangkan Model~3 hanya menyimpang $0{,}22\%$ pada data kalibrasi dan $0{,}62\%$ pada data uji. Regresi linear menghasilkan $I_{\mathrm{eq}} = (9{,}656 \pm 0{,}020)\times 10^{-4}~\text{kg m}^2$ dan $\tau_{f,\mathrm{eq}} = (8{,}062 \pm 0{,}096)\times 10^{-3}~\text{N m}$ dengan $R^2 = 0{,}999987$ serta residu neraca energi sebesar $-4{,}674\times 10^{-11}~\text{J}$.\\[5pt]
+\textbf{Keywords:} dinamika rotasi; transmisi roda gigi; inersia terpantul; torsi gesek ekuivalen; encoder optik 600~PPR; metode Runge-Kutta}
+
+\vspace{2pt}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{4pt}
+
+% =========================================================================
+% BAB 1: PENDAHULUAN
+% =========================================================================
+\section{Pendahuluan}
+
+\subsection{Studi Kasus}
+Sistem transmisi roda gigi (\textit{gear train}) merupakan komponen inti pada penggerak instrumen industri, \textit{gearbox}, dan aktuator rotasi. Pada konfigurasi rasio 2:1 (\textit{step-up}), roda gigi penggerak (Gear~1) yang berdiameter lebih besar ($R_1 = 60~\text{mm}$, jumlah gigi $Z_1 = 40$) berpasangan langsung dengan roda gigi yang digerakkan (Gear~2) yang berdiameter setengahnya ($R_2 = 30~\text{mm}$, jumlah gigi $Z_2 = 20$). Karena kontak antar-gigi berlangsung tanpa slip pada lingkaran \textit{pitch}, setiap satu putaran penuh Gear~1 memaksa Gear~2 menempuh dua putaran penuh---membuktikan bahwa Gear~2 bekerja dua kali lebih cepat daripada Gear~1.
+
+Namun, dari sudut pandang dinamika rotasi, percepatan sudut sistem tidak hanya dibatasi oleh inersia Gear~1 ($I_1$), melainkan juga oleh inersia Gear~2 ($I_2$) yang terpantul sebesar faktor kuadrat rasio ($n^2 I_2 = 4I_2$) serta torsi gesek bantalan pada kedua poros.
+
+\subsection{Pertanyaan Penelitian}
+Penelitian ini menjawab tiga pertanyaan utama:
+\begin{enumerate}
+    \item Bagaimana pembuktian matematis dan numerik bahwa pada rasio roda gigi 2:1, Gear~2 berputar dua kali lebih cepat ($\omega_2 = 2\omega_1$, $\alpha_2 = 2\alpha_1$) dibanding Gear~1?
+    \item Berapa besar kesalahan prediksi percepatan sudut Gear~2 apabila momen inersia Gear~2 ($I_2$) dan torsi gesek bantalan ($\tau_{f,\mathrm{eq}}$) diabaikan?
+    \item Bagaimana pengaruh variasi parameter torsi masukan ($\tau_{\mathrm{in}}$), rasio roda gigi ($n$), dan momen inersia $I_2$ terhadap kecepatan akhir Gear~2, serta dalam kondisi apa model ini tidak lagi berlaku?
+\end{enumerate}
+
+\subsection{Sumber Pustaka dan Asal Parameter}
+Landasan teori merujuk pada \textit{Modul Fisika Terapan Part 1: Dinamika Rotasi} Teknik Instrumentasi ITS~\cite{radhy2026}, buku teks mekanika dasar Halliday--Resnick--Walker~\cite{halliday2018}, pedoman evaluasi ketidakpastian pengukuran GUM~\cite{gum2008}, serta artikel jurnal terindeks mengenai integrasi analisis data Python pada laboratorium fisika~\cite{tufino2024} dan eksperimen dinamika rotasi berbasis mikrokontroler~\cite{oliveira2024}. Seluruh parameter rancangan dirangkum pada Tabel~\ref{tab:parameter}.
+
+\begin{table}[H]
+\centering
+\caption{Daftar parameter sistem roda gigi rasio 2:1 dan asal nilainya.}
+\label{tab:parameter}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}p{2.9cm} l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Parameter} & \textbf{Simbol} & \textbf{Nilai} & \textbf{Satuan} & \textbf{Asal / Keterangan} \\
+\midrule
+Jari-jari \& gigi Gear 1 & $R_1, Z_1$ & $0{,}060~\text{m},\; 40$ & m, gigi & Cakram pejal (modul gigi 3~mm) \\
+Massa \& inersia Gear 1 & $M_1, I_{1,\mathrm{geom}}$ & $0{,}400~\text{kg},\; 7{,}20\times 10^{-4}$ & kg, $\text{kg m}^2$ & $I_{1,\mathrm{geom}} = \frac{1}{2}M_1 R_1^2$~\cite{radhy2026} \\
+Jari-jari \& gigi Gear 2 & $R_2, Z_2$ & $0{,}030~\text{m},\; 20$ & m, gigi & Rasio $n = R_1/R_2 = Z_1/Z_2 = 2{,}0$ \\
+Massa \& inersia Gear 2 & $M_2, I_{2,\mathrm{geom}}$ & $0{,}100~\text{kg},\; 4{,}50\times 10^{-5}$ & kg, $\text{kg m}^2$ & $I_{2,\mathrm{geom}} = \frac{1}{2}M_2 R_2^2$~\cite{radhy2026} \\
+Inersia ekuivalen geom. & $I_{\mathrm{eq,geom}}$ & $9{,}00\times 10^{-4}$ & $\text{kg m}^2$ & $I_{1,\mathrm{geom}} + n^2 I_{2,\mathrm{geom}}$ \\
+Torsi masukan (kal.) & $\tau_{\mathrm{in}}$ & $20;\; 35;\; 50;\; 65;\; 80$ & mN m & Variasi terkontrol aktuator poros 1 \\
+Torsi masukan (uji) & $\tau_{\mathrm{in,uji}}$ & $28;\; 58;\; 95$ & mN m & Titik uji di luar set kalibrasi \\
+Resolusi \textit{encoder} & PPR & $600$ (kuadratur $2400$) & cacah/put & Spesifikasi Praktikum 1 Modul~\cite{radhy2026} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% BAB 2: BAHAN DAN METODE
+% =========================================================================
+\section{Bahan dan Metode}
+
+\subsection{Diagram Benda Bebas dan Penurunan Kinematika serta Dinamika Rotasi}
+Asumsi model inti yang digunakan adalah: (1) kedua roda gigi berupa benda tegar yang berotasi terhadap sumbu poros tetapnya, (2) kontak gigi berlangsung tanpa slip dan tanpa celah (\textit{backlash} diabaikan), (3) arah positif Gear~1 searah jarum jam (CW) dan arah positif Gear~2 berlawanan jarum jam (CCW), serta (4) torsi gesek bantalan bersifat Coulomb konstan ($\tau_{f1}, \tau_{f2}$). Skema interaksi gaya antar-gigi ditunjukkan pada Gambar~\ref{fig:fbd}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{gambar1_fbd.png}
+\caption{Diagram Benda Bebas (FBD) transmisi roda gigi rasio 2:1 yang menampilkan pasangan gaya kontak tangensial aksi-reaksi $F_t$ pada lingkaran \textit{pitch}.}
+\label{fig:fbd}
+\end{figure}
+
+Pada titik kontak kedua lingkaran \textit{pitch} tanpa slip, kecepatan tangensial kedua roda gigi harus sama:
+\begin{equation}
+v_t = \omega_1 R_1 = \omega_2 R_2 \implies \omega_2 = \left(\frac{R_1}{R_2}\right)\omega_1 = n\omega_1.
+\label{eq:kinematika}
+\end{equation}
+
+Dengan mendiferensiasikan dan mengintegrasikan Persamaan~\eqref{eq:kinematika} terhadap waktu (dari keadaan diam $\theta_0 = 0$):
+\begin{equation}
+\alpha_2 = n\alpha_1, \qquad \theta_2 = n\theta_1.
+\label{eq:percepatan_sudut}
+\end{equation}
+
+Untuk rasio $n = R_1/R_2 = Z_1/Z_2 = 60/30 = 2$, diperoleh $\omega_2 = 2\omega_1$ dan $\alpha_2 = 2\alpha_1$. Hasil ini membuktikan secara kinematis bahwa Gear~2 bekerja dua kali lebih cepat daripada Gear~1.
+
+Menerapkan Hukum~II Newton untuk gerak rotasi ($\sum \tau = I\alpha$) pada masing-masing roda gigi dengan pasangan gaya kontak tangensial $F_t$ (Hukum~III Newton aksi-reaksi):
+\begin{align}
+\text{Gear 1 (Driver):} &\quad \tau_{\mathrm{in}} - F_t R_1 - \tau_{f1} = I_1 \alpha_1, \label{eq:gear1} \\
+\text{Gear 2 (Driven):} &\quad F_t R_2 - \tau_{f2} = I_2 \alpha_2. \label{eq:gear2}
+\end{align}
+
+Dari Persamaan~\eqref{eq:gear2}, gaya kontak tangensial antar-gigi adalah $F_t = (I_2 \alpha_2 + \tau_{f2})/R_2$. Substitusikan $F_t$ ke Persamaan~\eqref{eq:gear1} dengan menggunakan $R_1/R_2 = n$ dan $\alpha_2 = n\alpha_1$:
+\begin{equation}
+\tau_{\mathrm{in}} - (\tau_{f1} + n\tau_{f2}) = (I_1 + n^2 I_2)\alpha_1.
+\label{eq:dinamika_gabungan}
+\end{equation}
+
+Dengan mendefinisikan momen inersia ekuivalen $I_{\mathrm{eq}} \equiv I_1 + n^2 I_2$ dan torsi gesek ekuivalen $\tau_{f,\mathrm{eq}} \equiv \tau_{f1} + n\tau_{f2}$, diperoleh percepatan sudut masing-masing roda gigi:
+\begin{equation}
+\alpha_1 = \frac{\tau_{\mathrm{in}} - \tau_{f,\mathrm{eq}}}{I_1 + n^2 I_2}, \qquad \alpha_2 = n\alpha_1 = \frac{n(\tau_{\mathrm{in}} - \tau_{f,\mathrm{eq}})}{I_1 + n^2 I_2}.
+\label{eq:alpha12}
+\end{equation}
+
+\textbf{Pemeriksaan satuan.} Pembilang Persamaan~\eqref{eq:alpha12} berdimensi $\text{N m} = \text{kg m}^2/\text{s}^2$; penyebut berdimensi $\text{kg m}^2$ (karena $n$ tak berdimensi). Hasil bagi memiliki satuan $(\text{kg m}^2/\text{s}^2)/(\text{kg m}^2) = \text{s}^{-2} = \text{rad/s}^2$ (konsisten).
+
+\textbf{Neraca energi dan daya.} Berdasarkan teorema usaha-energi rotasi:
+\begin{equation}
+W_{\mathrm{in}} - W_f = \tau_{\mathrm{in}}\theta_1 - (\tau_{f1}\theta_1 + \tau_{f2}\theta_2) = \frac{1}{2}I_1\omega_1^2 + \frac{1}{2}I_2\omega_2^2 = \frac{1}{2}(I_1 + n^2 I_2)\omega_1^2 = K_{\mathrm{tot}}.
+\label{eq:energi}
+\end{equation}
+
+Konsekuensi fisisnya, meskipun Gear~2 berputar $2\times$ lebih cepat, torsi yang diteruskan ke poros~2 hanya setengah dari torsi kontak pada poros~1 ($\tau_2 = F_t R_2 = \frac{1}{2}F_t R_1$), sehingga daya mekanis $P = \tau\omega$ tetap kekal.
+
+\subsection{Tiga Tingkat Model dan Linearisasi}
+Perbandingan dilakukan terhadap tiga tingkat model fisis terhadap data virtual sebagaimana dirangkum pada Tabel~\ref{tab:tiga_model}.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan tiga tingkat model percepatan sudut Gear 2.}
+\label{tab:tiga_model}
+\small
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Model} & \textbf{Anggapan Fisis} & \textbf{Percepatan Sudut Gear 2 ($\alpha_2$)} \\
+\midrule
+Model 1 (Ideal) & $I_2 = 0,\; \tau_{f,\mathrm{eq}} = 0$ & $\alpha_{2,M1} = n\dfrac{\tau_{\mathrm{in}}}{I_{1,\mathrm{geom}}}$ \\[8pt]
+Model 2 ($+I_{\mathrm{eq}}$) & $\tau_{f,\mathrm{eq}} = 0$ & $\alpha_{2,M2} = n\dfrac{\tau_{\mathrm{in}}}{I_{\mathrm{eq}}}$ \\[8pt]
+Model 3 (Lengkap) & Memuat $I_{\mathrm{eq}}$ dan $\tau_{f,\mathrm{eq}}$ & $\alpha_{2,M3} = n\dfrac{\tau_{\mathrm{in}} - \tau_{f,\mathrm{eq}}}{I_{\mathrm{eq}}}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dari perbandingan Model~1 dan Model~2 (tanpa gesekan), galat relatif akibat mengabaikan inersia Gear~2 memenuhi:
+\begin{equation}
+\frac{\alpha_{2,M1} - \alpha_{2,M2}}{\alpha_{2,M2}} = \frac{n^2 I_2}{I_1}.
+\label{eq:galat_inersia}
+\end{equation}
+
+Selain itu, Persamaan~\eqref{eq:dinamika_gabungan} langsung berbentuk linear $\tau_{\mathrm{in}} = I_{\mathrm{eq}}\alpha_1 + \tau_{f,\mathrm{eq}}$ sehingga regresi linear $\tau_{\mathrm{in}}$ terhadap $\alpha_1$ menghasilkan $I_{\mathrm{eq}}$ sebagai kemiringan dan $\tau_{f,\mathrm{eq}}$ sebagai titik potong~\cite{radhy2026}.
+
+\subsection{Implementasi Python, Skrip Gnuplot, dan Keterulangan Hasil}
+Perangkat lunak simulasi dirancang modular dalam empat berkas yang dijalankan berurutan sesuai panduan pada \texttt{README.md}. Alur eksekusi dari definisi parameter hingga keluaran numerik pada terminal diperlihatkan pada Gambar~\ref{fig:pipeline}:
+\begin{enumerate}
+    \item \texttt{params.py}: Menyimpan seluruh konstanta fisis, parameter geometri roda gigi ($R_1, R_2, M_1, M_2$), parameter simulator ``nyata'', serta bibit acak tetap \texttt{SEED=2026} untuk menjamin keterulangan hasil 100\%.
+    \item \texttt{generate\_data.py}: Menjalankan percobaan virtual menggunakan integrasi Runge-Kutta orde~4 (RK4, $\Delta t = 10^{-4}~\text{s}$), mencuplik posisi sudut $\theta_1(t)$ dan $\theta_2(t)$ setiap $20~\text{ms}$ ($50~\text{Hz}$), menerapkan kuantisasi \textit{encoder} 2400~cacah/putaran serta \textit{jitter} waktu $\sigma_t = 0{,}5~\text{ms}$, lalu mengekspor $1{.}224$ baris data ke \texttt{data/gear\_runs.csv}.
+    \item \texttt{analyze.py}: Melakukan pencocokan kuadratik $\theta(t) = at^2 + bt + c$ ($\alpha = 2a$) untuk setiap ulangan, menjalankan regresi linear $\tau_{\mathrm{in}}$ terhadap $\alpha_1$ beserta matriks kovarians (\texttt{np.polyfit} dengan opsi \texttt{cov=True}), memverifikasi neraca energi, serta mengekspor berkas \texttt{.dat} untuk Gnuplot.
+    \item \texttt{plot.gp}: Skrip Gnuplot untuk menghasilkan seluruh grafik final beresolusi tinggi dengan label dan satuan SI.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{gambar2_pipeline.png}
+\caption{Atas: arsitektur \textit{pipeline} simulasi modular Python--Gnuplot berbasis \texttt{SEED=2026}. Bawah: tampilan keluaran terminal saat menjalankan \texttt{generate\_data.py} dan \texttt{analyze.py} yang menampilkan hasil regresi kalibrasi, perbandingan galat tiga model, dan residu neraca energi.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Pemisahan sistem ``nyata'' dan model.} Pada percobaan virtual, sistem ``nyata'' sengaja dibedakan dari geometri ideal: $I_{1,\mathrm{true}} = 7{,}60\times 10^{-4}~\text{kg m}^2$ dan $I_{2,\mathrm{true}} = 5{,}00\times 10^{-5}~\text{kg m}^2$ (memperhitungkan \textit{hub} dan poros sehingga $I_{\mathrm{eq,true}} = 9{,}60\times 10^{-4}~\text{kg m}^2$), variasi torsi gesek acak $5\%$ antar-ulangan, serta tambahan redaman kental $b\omega_1$ ($b = 1{,}5\times 10^{-5}~\text{N m s/rad}$) yang tidak dimasukkan ke model regresi.
+
+\subsection{Rantai Pengukuran Instrumentasi, Simulasi Arduino (Wokwi), dan Keterbatasan Sensor}
+Rantai pengukuran mengikuti kerangka kerja Modul Dinamika Rotasi~\cite{radhy2026}: besaran fisis sudut putar ($\theta_1, \theta_2$) dideteksi oleh dua buah \textit{rotary encoder} optik 600~PPR pada poros~1 dan poros~2 $\rightarrow$ pengondisi sinyal pulsa digital kuadratur kanal A dan B $\rightarrow$ akuisisi mikrokontroler (Arduino Uno/ESP32) melalui interupsi eksternal pada frekuensi cuplik $50~\text{Hz}$ dengan penyalinan variabel \texttt{volatile} secara aman (\texttt{noInterrupts()}) $\rightarrow$ pengolahan regresi di Python $\rightarrow$ hasil ukur $\omega_2/\omega_1$, $I_{\mathrm{eq}} \pm u(I_{\mathrm{eq}})$, dan $\tau_{f,\mathrm{eq}} \pm u(\tau_{f,\mathrm{eq}})$.
+
+Untuk menguji rantai akuisisi sebelum implementasi perangkat keras fisik, berkas \texttt{gear\_encoder.ino} (pada folder \texttt{arduino/}) disimulasikan di lingkungan Wokwi (Gambar~\ref{fig:wokwi}). Pada konfigurasi pengkabelan, kanal A1/B1 dari Encoder~1 (Gear~1, $R_1 = 60~\text{mm}$) dihubungkan ke pin interupsi D2 (\texttt{INT0}) dan D4, sedangkan kanal A2/B2 dari Encoder~2 (Gear~2, $R_2 = 30~\text{mm}$) dihubungkan ke pin D3 (\texttt{INT1}) dan D5 dengan catu daya bersama 5V dan GND. Saat dijalankan pada \texttt{MODE\_SIMULASI 1} ($\tau_{\mathrm{in}} = 0{,}050~\text{N m}$, $115200~\text{baud}$), Serial Monitor mencetak 51 baris data CSV berinterval $20~\text{ms}$ hingga $t = 1{,}000~\text{s}$ dengan sudut akhir $\theta_1 = 21{,}76150~\text{rad}$ dan $\theta_2 = 43{,}52300~\text{rad}$ (rasio terukur tepat $2{,}0000$), yang selaras penuh dengan hasil integrasi RK4 Python.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{gambar3_wokwi.png}
+\caption{Simulasi \texttt{gear\_encoder.ino} pada lingkungan Wokwi. Kiri: kode sumber mode simulasi virtual. Kanan atas: skema pengkabelan Arduino Uno ke dua \textit{encoder} optik 600~PPR pada pin D2/D4 (Gear~1) dan D3/D5 (Gear~2). Kanan bawah: keluaran Serial Monitor ($115200~\text{baud}$, $50~\text{Hz}$) yang menunjukkan rasio $\theta_2/\theta_1 = 2{,}0000$.}
+\label{fig:wokwi}
+\end{figure}
+
+Dengan \textit{encoder} optik 600~PPR dalam mode kuadratur ($4\times = 2400~\text{cacah/putaran}$), resolusi sudutnya adalah $\delta\theta = 2\pi/2400 = 2{,}618~\text{mrad} \approx 0{,}15^\circ$. Pada jendela cuplik $\Delta t = 20~\text{ms}$, batas resolusi kecepatan sudut sesaat bernilai $u(\omega) \approx \delta\theta/\Delta t = 0{,}13~\text{rad/s}$. Karena percepatan sudut $\alpha$ diperoleh melalui regresi kuadratik atas 51 titik data ($0\text{--}1{,}0~\text{s}$), ketidakpastian $\alpha$ jauh lebih kecil dibandingkan diferensiasi dua titik.
+
+Pada perangkat keras fisik, terdapat tiga keterbatasan penerapan utama: (1) celah antar-gigi (\textit{backlash}) menimbulkan jeda fasa saat \textit{start-up}; (2) ketidaksejajaran poros (\textit{misalignment}) menambah torsi gesek tak konstan; dan (3) pada putaran tinggi ($\omega_2 = 180~\text{rad/s} \approx 1720~\text{RPM}$), laju pulsa kuadratur Gear~2 mencapai $\sim 68{,}8~\text{kHz}$, sehingga disarankan memakai mikrokontroler 32-bit (ESP32) atau pembacaan mode $1\times$ agar tidak terjadi kehilangan pulsa interupsi.
+
+% =========================================================================
+% BAB 3: HASIL
+% =========================================================================
+\section{Hasil}
+
+\subsection{Hasil Kalibrasi Regresi Linear dan Uji Konsistensi Internal}
+Regresi linear $\tau_{\mathrm{in}} = I_{\mathrm{eq}}\alpha_1 + \tau_{f,\mathrm{eq}}$ pada 5 variasi torsi kalibrasi (masing-masing 3 ulangan) menghasilkan:
+\begin{itemize}
+    \item $I_{\mathrm{eq}} = (9{,}656 \pm 0{,}020)\times 10^{-4}~\text{kg m}^2$ (berbeda $+0{,}58\%$ dari $I_{\mathrm{eq,true}} = 9{,}600\times 10^{-4}~\text{kg m}^2$ akibat serapan efek redaman kental ke kemiringan, dan lebih besar $+7{,}3\%$ dari $I_{\mathrm{eq,geom}} = 9{,}00\times 10^{-4}~\text{kg m}^2$ karena kontribusi \textit{hub} dan poros).
+    \item $\tau_{f,\mathrm{eq}} = (8{,}062 \pm 0{,}096)\times 10^{-3}~\text{N m}$ (sepakat dalam $1\sigma$ terhadap $\tau_{f,\mathrm{eq,true}} = 8{,}000\times 10^{-3}~\text{N m}$).
+    \item Koefisien determinasi $R^2 = 0{,}999987$.
+\end{itemize}
+
+Pada uji konsistensi internal deterministik $\tau_{\mathrm{in}} = 0{,}050~\text{N m}$ selama $t = 1{,}0~\text{s}$, usaha masukan $W_{\mathrm{in}} = 1{,}088076~\text{J}$ terdistribusi menjadi disipasi gesekan total $W_f + W_{\mathrm{visk}} = 0{,}183551~\text{J}$ serta energi kinetik rotasi akhir $K_1 = 0{,}716082~\text{J}$ ($79{,}2\%$) dan $K_2 = 0{,}188443~\text{J}$ ($20{,}8\%$) dengan $K_{\mathrm{tot}} = 0{,}904525~\text{J}$. Residu neraca energi $(W_{\mathrm{in}} - W_{\mathrm{gesek}}) - K_{\mathrm{tot}} = -4{,}674\times 10^{-11}~\text{J}$ (galat relatif $4{,}30\times 10^{-11}$) memverifikasi ketelitian integrator RK4.
+
+\subsection{Perbandingan Tiga Tingkat Model dan Pembuktian Rasio Kecepatan}
+Tabel~\ref{tab:perbandingan_model} memperlihatkan perbandingan percepatan sudut Gear~2 terukur terhadap ketiga model pada set kalibrasi maupun set uji independen.
+
+\begin{table}[H]
+\centering
+\caption{Percepatan sudut Gear 2 ($\alpha_2$, $\text{rad/s}^2$) terukur dan prediksi model; angka dalam kurung adalah galat relatif (\%).}
+\label{tab:perbandingan_model}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+\textbf{Set} & \textbf{$\tau_{\mathrm{in}}$ (mN m)} & \textbf{$\alpha_{1,\mathrm{data}}$} & \textbf{$\alpha_{2,\mathrm{data}}$} & \textbf{Rasio $\alpha_2/\alpha_1$} & \textbf{Model 1} & \textbf{Model 2} & \textbf{Model 3} \\
+\midrule
+kal. & 20 & 12,42 & 24,83 & 1,9998 & 55,56 ($+123{,}7$) & 41,43 ($+66{,}8$) & 24,73 ($-0{,}4$) \\
+kal. & 35 & 27,85 & 55,69 & 1,9999 & 97,22 ($+74{,}6$) & 72,49 ($+30{,}2$) & 55,80 ($+0{,}2$) \\
+kal. & 50 & 43,34 & 86,69 & 2,0001 & 138,89 ($+60{,}2$) & 103,56 ($+19{,}5$) & 86,87 ($+0{,}2$) \\
+kal. & 65 & 59,09 & 118,18 & 2,0000 & 180,56 ($+52{,}8$) & 134,63 ($+13{,}9$) & 117,93 ($-0{,}2$) \\
+kal. & 80 & 74,47 & 148,93 & 2,0000 & 222,22 ($+49{,}2$) & 165,70 ($+11{,}3$) & 149,00 ($+0{,}0$) \\
+\midrule
+uji & 28 & 20,39 & 40,78 & 1,9998 & 77,78 ($+90{,}7$) & 58,00 ($+42{,}2$) & 41,30 ($+1{,}3$) \\
+uji & 58 & 51,98 & 103,95 & 2,0001 & 161,11 ($+55{,}0$) & 120,13 ($+15{,}6$) & 103,44 ($-0{,}5$) \\
+uji & 95 & 90,13 & 180,27 & 2,0001 & 263,89 ($+46{,}4$) & 196,77 ($+9{,}2$) & 180,07 ($-0{,}1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Di seluruh 8 variasi torsi, rasio terukur $\alpha_2/\alpha_1$ berada pada rentang $1{,}9998\text{--}2{,}0001$ (rata-rata $2{,}0000$), membuktikan secara kuantitatif bahwa Gear~2 berputar dua kali lebih cepat daripada Gear~1. Rata-rata galat mutlak Model~1 sebesar $72{,}10\%$ (kalibrasi) dan $64{,}03\%$ (uji); Model~2 sebesar $28{,}33\%$ dan $22{,}31\%$; sedangkan Model~3 turun menjadi $0{,}22\%$ (kalibrasi) dan $0{,}62\%$ (uji).
+
+\subsection{Kecepatan Sudut, Lintasan Sudut, dan Regresi Linear}
+Pada $\tau_{\mathrm{in}} = 0{,}050~\text{N m}$ saat $t = 1{,}0~\text{s}$ (Gambar~\ref{fig:laju_lintasan}), Gear~1 mencapai $\omega_1 = 43{,}41~\text{rad/s}$ ($414{,}5~\text{RPM}$), sedangkan Gear~2 mencapai $\omega_2 = 86{,}82~\text{rad/s}$ ($829{,}1~\text{RPM}$), tepat $2{,}00\times$ lebih cepat. Pada lintasan sudut $\theta_2(t)$, Model~1 dan Model~2 memprediksi putaran terlalu cepat, sementara kurva Model~3 berimpit tepat dengan titik data \textit{encoder}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{gambar4_laju_lintasan.png}
+\caption{Kiri: perbandingan kecepatan sudut $\omega_2(t)$ vs $\omega_1(t)$ pada $\tau_{\mathrm{in}} = 0{,}050~\text{N m}$. Kanan: lintasan sudut Gear~2 terhadap waktu untuk data \textit{encoder} virtual dan tiga model.}
+\label{fig:laju_lintasan}
+\end{figure}
+
+Gambar~\ref{fig:regresi_galat} menampilkan garis regresi linear $\tau_{\mathrm{in}} = I_{\mathrm{eq}}\alpha_1 + \tau_{f,\mathrm{eq}}$ beserta perbandingan galat relatif ketiga model di seluruh titik kalibrasi dan uji.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{gambar5_regresi_galat.png}
+\caption{Kiri: regresi linear $\tau_{\mathrm{in}} = I_{\mathrm{eq}}\alpha_1 + \tau_{f,\mathrm{eq}}$ pada data kalibrasi. Kanan: galat relatif percepatan sudut Gear~2 untuk ketiga model.}
+\label{fig:regresi_galat}
+\end{figure}
+
+\subsection{Pengaruh Variasi Rasio Roda Gigi dan Momen Inersia Gear 2}
+Hasil variasi rasio roda gigi $n \in \{1, 2, 3, 4\}$ pada $\tau_{\mathrm{in}} = 0{,}050~\text{N m}$ disajikan pada Tabel~\ref{tab:variasi_rasio} dan Gambar~\ref{fig:rasio_inersia}.
+
+\begin{table}[H]
+\centering
+\caption{Pengaruh variasi rasio roda gigi $n$ terhadap kecepatan akhir Gear 2 ($\tau_{\mathrm{in}} = 0{,}050~\text{N m}$, $t = 1{,}0~\text{s}$).}
+\label{tab:variasi_rasio}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}c c c c c c@{}}
+\toprule
+\textbf{Rasio Gear ($n$)} & \textbf{$I_{\mathrm{eq}}$ ($\times 10^{-4}~\text{kg m}^2$)} & \textbf{$\tau_{f,\mathrm{eq}}$ (mN m)} & \textbf{$\omega_1(1~\text{s})$ (rad/s)} & \textbf{$\omega_2(1~\text{s})$ (rad/s)} & \textbf{Rasio $\omega_2/\omega_1$} \\
+\midrule
+1 : 1 & 8,10 & 6,0 & 53,82 & 53,82 & 1,00 \\
+2 : 1 & 9,60 & 8,0 & 43,41 & 86,82 & 2,00 \\
+3 : 1 & 12,10 & 10,0 & 32,85 & 98,56 & 3,00 \\
+4 : 1 & 15,60 & 12,0 & 24,24 & 96,97 & 4,00 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{gambar6_rasio_inersia.png}
+\caption{Kiri: pengaruh variasi rasio roda gigi $n$ terhadap kecepatan sudut Gear~2. Kanan: sensitivitas galat model ideal terhadap perubahan momen inersia $I_2$.}
+\label{fig:rasio_inersia}
+\end{figure}
+
+% =========================================================================
+% BAB 4: PEMBAHASAN
+% =========================================================================
+\section{Pembahasan}
+
+Hasil pada Tabel~\ref{tab:perbandingan_model} dan Gambar~\ref{fig:regresi_galat} membuktikan bahwa mengabaikan momen inersia terpantul $n^2 I_2$ serta torsi gesek bantalan $\tau_{f,\mathrm{eq}}$ (Model~1) menghasilkan prediksi percepatan sudut yang jauh terlalu tinggi. Galat Model~1 dan Model~2 paling menonjol pada torsi masukan rendah ($\tau_{\mathrm{in}} = 20~\text{mN m}$, di mana galat Model~1 mencapai $+123{,}7\%$ dan Model~2 sebesar $+66{,}8\%$) karena torsi gesek ekuivalen $\tau_{f,\mathrm{eq}} \approx 8~\text{mN m}$ menyerap sekitar $40\%$ dari torsi masukan. Seiring meningkatnya $\tau_{\mathrm{in}}$, proporsi pengaruh torsi gesek mengecil sehingga galat Model~2 menurun secara asimtotis (hingga $+9{,}2\%$ pada $\tau_{\mathrm{in}} = 95~\text{mN m}$), sementara Model~3 konsisten menjaga galat pada kisaran $\le 1{,}3\%$ di seluruh set kalibrasi maupun uji.
+
+Selanjutnya, hasil variasi rasio roda gigi pada Tabel~\ref{tab:variasi_rasio} dan Gambar~\ref{fig:rasio_inersia} mengungkap fenomena titik optimum dinamik yang penting dalam perancangan transmisi \textit{step-up}. Menaikkan rasio dari 1:1 ke 2:1 meningkatkan laju akhir Gear~2 sebesar $+61{,}3\%$ (dari $53{,}82$ menjadi $86{,}82~\text{rad/s}$), dan berlanjut naik menjadi $98{,}56~\text{rad/s}$ pada rasio 3:1. Namun, pada rasio 4:1, kecepatan akhir $\omega_2(1~\text{s}) = 96{,}97~\text{rad/s}$ justru lebih rendah daripada rasio 3:1 karena momen inersia terpantul $n^2 I_2$ tumbuh secara kuadratik terhadap $n$ (meningkatkan $I_{\mathrm{eq}}$ hingga $15{,}60\times 10^{-4}~\text{kg m}^2$ dan $\tau_{f,\mathrm{eq}}$ hingga $12{,}0~\text{mN m}$), sehingga melampaui titik optimum dinamik sistem. Sesuai Persamaan~\eqref{eq:galat_inersia}, mengabaikan $I_2$ pada rasio 2:1 menimbulkan galat $4\times$ lebih besar dibanding rasio 1:1, dan meningkat $9\times$ pada rasio 3:1.
+
+\subsection{Batas Validasi Fisik}
+Model dinamika rotasi terkalibrasi tidak lagi akurat apabila salah satu dari empat kondisi fisik berikut terjadi:
+\begin{enumerate}
+    \item Efisiensi \textit{meshing} antar-gigi tidak lagi ideal $100\%$; pada roda gigi logam nyata, rugi gesekan luncur antar-profil gigi berkisar $1\text{--}3\%$;
+    \item Redaman kental $b\omega_1$ yang diabaikan dalam model linear menjadi dominan pada putaran sangat tinggi, sehingga galat Model~3 tidak tepat nol;
+    \item Torsi masukan berada di bawah ambang gesekan statis ($\tau_{\mathrm{in}} \le \tau_{f,\mathrm{eq}} \approx 8{,}0~\text{mN m}$), sehingga sistem tetap diam dan tidak mulai berotasi;
+    \item Pada perangkat keras fisik, adanya \textit{backlash}, ketidaksejajaran poros, dan keterbatasan frekuensi cuplik mikrokontroler memerlukan propagasi ketidakpastian GUM penuh~\cite{gum2008}.
+\end{enumerate}
+
+% =========================================================================
+% BAB 5: KESIMPULAN
+% =========================================================================
+\section{Kesimpulan}
+\begin{enumerate}
+    \item \textbf{Pembuktian Rasio 2:1:} Secara analitik maupun simulasi (Python RK4 dan Arduino Wokwi) terbukti bahwa pada transmisi roda gigi 2:1, Gear~2 yang berukuran lebih kecil selalu berputar dua kali lebih cepat daripada Gear~1 ($\omega_2/\omega_1 = \alpha_2/\alpha_1 = 2{,}0000$), dengan konsekuensi pengurangan torsi poros~2 sebesar separuhnya agar daya mekanis $P = \tau\omega$ kekal.
+    \item \textbf{Peran Inersia Terpantul dan Gesekan:} Mengabaikan $I_2$ dan $\tau_{f,\mathrm{eq}}$ menimbulkan galat percepatan rata-rata $72{,}10\%$ (kalibrasi) dan $64{,}03\%$ (uji). Model lengkap $\tau_{\mathrm{in}} = (I_1 + n^2 I_2)\alpha_1 + (\tau_{f1} + n\tau_{f2})$ menekan galat menjadi $0{,}22\%$ (kalibrasi) dan $0{,}62\%$ (uji) dengan $R^2 = 0{,}999987$ serta residu neraca energi $-4{,}674\times 10^{-11}~\text{J}$.
+    \item \textbf{Rekomendasi Perancangan Instrumentasi:} Untuk sistem transmisi \textit{step-up} berakselerasi tinggi, minimalkan massa dan jari-jari Gear~2 (karena teramplifikasi sebesar $n^2$), hindari pemilihan rasio melampaui nilai optimum dinamik, serta gunakan \textit{encoder} optik dengan mikrokontroler berkecepatan cuplik tinggi (seperti ESP32) agar bebas \textit{bouncing} dan kehilangan pulsa.
+\end{enumerate}
+
+% =========================================================================
+% PERNYATAAN AKADEMIK & DAFTAR SINGKATAN (GAYA TEMPLATE MDPI)
+% =========================================================================
+\vspace{6pt}
+\textbf{Kontribusi Penulis:} Perumusan studi kasus dan tinjauan literatur, pembuatan Diagram Benda Bebas (FBD), penurunan model fisika tiga tingkat beserta neraca energi, perancangan rantai pengukuran instrumentasi (\textit{encoder} optik dan simulasi Arduino Wokwi), dan penyusunan naskah \LaTeX\ final, R.F.F.; pengembangan kode simulasi Python modular (\texttt{params.py}, \texttt{generate\_data.py}, \texttt{analyze.py}), pengujian verifikasi RK4 dan regresi kovarians, pelaksanaan eksperimen numerik variasi parameter ($n, \tau_{\mathrm{in}}, I_2$), pembuatan skrip grafik Gnuplot (\texttt{plot.gp}), serta penyusunan \texttt{README.md}, F.W. Kedua penulis telah membaca dan menyetujui versi naskah yang dipublikasikan.
+
+\textbf{Pendanaan:} Penelitian ini tidak menerima pendanaan eksternal.
+
+\textbf{Pernyataan Ketersediaan Data:} Seluruh kode sumber simulasi (\texttt{params.py}, \texttt{generate\_data.py}, \texttt{analyze.py}, \texttt{plot.gp}, \texttt{gear\_encoder.ino}) dan data keluaran CSV/DAT tersimpan dalam repositori proyek kelompok.
+
+\textbf{Konflik Kepentingan:} Para penulis menyatakan tidak ada konflik kepentingan.
+
+\vspace{6pt}
+{\fontsize{10}{12}\selectfont\textbf{Daftar Singkatan}}\\[4pt]
+\begin{tabular}{@{}p{2.2cm} l@{}}
+CCW & \textit{Counter-Clockwise} (berlawanan arah jarum jam) \\
+CW & \textit{Clockwise} (searah jarum jam) \\
+FBD & \textit{Free-Body Diagram} (Diagram Benda Bebas) \\
+GUM & \textit{Guide to the Expression of Uncertainty in Measurement} \\
+PPR & \textit{Pulses Per Revolution} (pulsa per putaran) \\
+RK4 & Metode integrasi numerik Runge-Kutta Orde 4 \\
+RPM & \textit{Revolutions Per Minute} (putaran per menit) \\
+\end{tabular}
+
+% =========================================================================
+% LAMPIRAN A
+% =========================================================================
+\appendix
+\section{Pembagian Tugas dan Kontribusi Anggota}
+
+\begin{table}[H]
+\centering
+\caption{Pembagian tugas dan kontribusi anggota kelompok.}
+\label{tab:kontribusi}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Anggota (NRP)} & \textbf{Peran dan Kontribusi Utama} \\
+\midrule
+Raska Fajar Fatiha \newline (2042261015) & Perumusan studi kasus dan tinjauan literatur, pembuatan Diagram Benda Bebas (FBD), penurunan model fisika tiga tingkat serta neraca energi, perancangan rantai pengukuran instrumentasi (\textit{encoder} optik dan simulasi Arduino Wokwi), dan penyusunan naskah \LaTeX\ final. \\[6pt]
+Farhan Widagdo \newline (2042261066) & Pengembangan kode simulasi Python modular (\texttt{params.py}, \texttt{generate\_data.py}, \texttt{analyze.py}), pengujian verifikasi RK4 dan regresi kovarians, pelaksanaan eksperimen numerik variasi parameter ($n, \tau_{\mathrm{in}}, I_2$), pembuatan skrip grafik Gnuplot (\texttt{plot.gp}), serta penyusunan \texttt{README.md}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% REFERENSI
+% =========================================================================
+\begin{thebibliography}{9}
+
+\bibitem{radhy2026}
+Radhy, A. \textit{Modul Fisika Terapan Part 1: Dinamika Rotasi}, Edisi 1.0; Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS): Surabaya, Indonesia, 2026.
+
+\bibitem{halliday2018}
+Halliday, D.; Resnick, R.; Walker, J. \textit{Fundamentals of Physics}, 11th ed.; Wiley: Hoboken, NJ, USA, 2018.
+
+\bibitem{gum2008}
+JCGM 100:2008. \textit{Evaluation of Measurement Data---Guide to the Expression of Uncertainty in Measurement (GUM)}; BIPM: S\`{e}vres, France, 2008.
+
+\bibitem{tufino2024}
+Tufino, E.; Oss, S.; Alemani, M. Integrating Python data analysis in an existing introductory laboratory course. \textit{Eur. J. Phys.} \textbf{2024}, \textit{45}, 045707. \url{https://doi.org/10.1088/1361-6404/ad4fcc}.
+
+\bibitem{oliveira2024}
+Oliveira, V.; et~al. Studying the rotational dynamics of a meter stick using the Arduino board and 3D printed parts. \textit{Phys. Educ.} \textbf{2024}, \textit{59}, 045035. \url{https://doi.org/10.1088/1361-6552/ad5130}.
+
+\end{thebibliography}
+
+\end{document}
